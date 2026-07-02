@@ -1,0 +1,40 @@
+{
+  "name": "docsync-hook",
+  "version": "0.1.0",
+  "description": "Zero-dependency git pre-commit hook that keeps your docs in sync with your code via an LLM — and never blocks a commit.",
+  "type": "module",
+  "bin": {
+    "docsync-hook": "bin/docsync.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "git-hook",
+    "pre-commit",
+    "documentation",
+    "docs",
+    "llm",
+    "claude",
+    "anthropic",
+    "openai",
+    "zero-dependency"
+  ],
+  "author": "mixxan05",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mixxan05/agent-doc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mixxan05/agent-doc/issues"
+  },
+  "homepage": "https://github.com/mixxan05/agent-doc#readme"
+}
