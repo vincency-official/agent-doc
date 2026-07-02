@@ -112,6 +112,7 @@ Run it via `Terminal → Run Task… → docsync: toggle on/off` (or bind a keyb
 - **The doc set is capped at 256 KB.** Files beyond the cap are reported on stderr and not checked. Very large doc trees need narrower `docGlobs`.
 - **Replies are capped too.** A doc file whose rewritten content exceeds the response budget will fail JSON parsing and fall back to a warning — huge single files don't work well.
 - **One API call per commit** costs money and adds latency (up to `timeoutMs` in the worst case). Use `toggle` during rapid-fire WIP commits.
+- **Partial commits (`git commit <path>`) work, with a quirk.** The doc update lands in the commit, but git's main index may afterwards still hold the pre-update doc state (`git status` shows `MM`). Run `git add` on the doc file (or commit with `-a`) next time to resync — don't blind-commit a stale index.
 - **`--no-verify` skips everything.** As with any git hook, `git commit --no-verify` bypasses docsync entirely.
 
 ## License

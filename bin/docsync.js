@@ -43,8 +43,8 @@ function firstLine(err) {
 }
 
 function hooksDir(cwd) {
-  const gitDir = git(['rev-parse', '--git-dir'], cwd).trim();
-  return join(resolve(cwd, gitDir), 'hooks');
+  // --git-path resolves core.hooksPath (husky etc.) and the common dir in worktrees
+  return resolve(cwd, git(['rev-parse', '--git-path', 'hooks'], cwd).trim());
 }
 
 /**

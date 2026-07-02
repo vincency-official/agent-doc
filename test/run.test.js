@@ -115,6 +115,31 @@ test('install writes hook, config and gitignore entry; append + idempotency work
   }
 });
 
+test('install inside a git worktree writes the hook where git actually reads it', () => {
+  const base = mkdtempSync(join(tmpdir(), 'docsync-wt-'));
+  try {
+    const repo = join(base, 'repo');
+    const worktree = join(base, 'wt');
+    mkdirSync(repo);
+    gitIn(repo, 'init', '-q');
+    gitIn(repo, 'config', 'user.email', 'test@example.com');
+    gitIn(repo, 'config', 'user.name', 'docsync tests');
+    writeFileSync(join(repo, 'README.md'), '# Demo\n');
+    gitIn(repo, 'add', '-A');
+    gitIn(repo, 'commit', '-q', '-m', 'initial');
+    gitIn(repo, 'worktree', 'add', '-q', worktree, '-b', 'feature');
+
+    assert.equal(runBin(worktree, ['install']).status, 0);
+
+    // git reads pre-commit hooks from the COMMON hooks dir, not the worktree gitdir
+    const commonHook = join(repo, '.git', 'hooks', 'pre-commit');
+    assert.equal(existsSync(commonHook), true, 'hook must land in the shared .git/hooks');
+    assert.match(readFileSync(commonHook, 'utf8'), /docsync-hook run/);
+  } finally {
+    rmSync(base, { recursive: true, force: true, maxRetries: 3 });
+  }
+});
+
 test('install outside a git repository fails with a clear message', () => {
   const dir = mkdtempSync(join(tmpdir(), 'docsync-nogit-'));
   try {
