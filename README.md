@@ -118,3 +118,5 @@ Run it via `Terminal → Run Task… → docsync: toggle on/off` (or bind a keyb
 ## License
 
 [MIT](LICENSE)
+
+[Vincency Digital Agency](https://vincency.com)
